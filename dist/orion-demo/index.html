@@ -6,14 +6,48 @@
 <title>Card support simulation | Orion National Bank</title>
 <meta name="description" content="An interactive, fictional card support walkthrough. Choose an issue and compare the customer chat with the specialist handoff.">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../orion-assets/portfolio.css">
+<script defer src="../orion-assets/portfolio.js"></script>
 <script defer src="scenarios.js"></script>
 <script defer src="chat.js"></script>
 </head>
 <body>
-<header><div class="wrap"><a href="index.html" class="bank"><svg viewBox="0 0 52 38" aria-hidden="true"><ellipse cx="26" cy="19" rx="26" ry="9" transform="rotate(-26 26 19)" fill="none" stroke="currentColor"/><path d="M13 18Q14 25 20 26Q14 27 13 34Q12 27 6 26Q12 25 13 18M26 12Q27 18 32 19Q27 20 26 26Q25 20 20 19Q25 18 26 12M41 0Q42 9 50 10Q42 11 41 20Q40 11 32 10Q40 9 41 0" fill="currentColor"/></svg> Orion National Bank</a>
-<a href="../index.html#architecture">Case study</a></div></header>
-<main class="wrap">
-<div class="top"><div><div class="tag">Interactive simulation</div><h1>Card support</h1></div><button id="reset">Start over</button></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="et-topbar">
+  <div class="et-nav-wrap">
+    <a class="et-brand" href="https://hireedwardthornton.click/"
+                aria-label="Edward E.T. Thornton home"><svg class="et-alien-logo" viewBox="0 0 40 46"
+                    aria-hidden="true">
+                    <path d="M20 2C-8 2 1 30 20 44C39 30 48 2 20 2Z" />
+                    <path class="et-eyes" d="M7 17Q20 17 16 29Q7 29 7 17M33 17Q20 17 24 29Q33 29 33 17" />
+                </svg><span>EDWARD <em class="et-brand-et">“E.T.”</em><br><b>THORNTON<span
+                            class="et-brand-dot">.</span></b></span></a>
+    <a class="et-home" href="https://hireedwardthornton.click/">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11h-6v-7H9v7H3z"/></svg>
+      Home
+    </a>
+    <button type="button" class="et-menu-toggle" aria-controls="nav" aria-expanded="false">Menu</button>
+    <nav id="nav" class="et-section-nav" aria-label="Orion navigation">
+      <a href="https://hireedwardthornton.click/#projects">Projects</a>
+      <a href="../index.html#architecture">Architecture</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#build-log">Build log</a>
+      <a class="et-nav-cta" href="../index.html">Case study</a>
+      <div class="et-top-socials" aria-label="Connect with Edward"><a href="https://github.com/RedLeopard"
+                    target="_blank" rel="noopener" aria-label="Edward Thornton on GitHub"><svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path
+                            d="M12 .8a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.51-1.3-1.26-1.64-1.26-1.64-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.16 1.74 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.7.11 2.98a4.35 4.35 0 0 1 1.16 3.03c0 4.34-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .8Z" />
+                    </svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/edwardtthornton/" target="_blank"
+                    rel="noopener" aria-label="Edward Thornton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M20.5 1h-17A2.5 2.5 0 0 0 1 3.5v17A2.5 2.5 0 0 0 3.5 23h17a2.5 2.5 0 0 0 2.5-2.5v-17A2.5 2.5 0 0 0 20.5 1ZM7.5 19h-3V9h3V19ZM6 7.7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19.5 19h-3v-5.1c0-1.2-.1-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V19h-3V9h2.9v1.4h.1a3.2 3.2 0 0 1 2.8-1.6c3 0 3.8 2 3.8 4.5V19Z" />
+                    </svg><span>LinkedIn</span></a></div>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+<div class="top"><div><div class="bank"><svg viewBox="0 0 52 38" aria-hidden="true"><ellipse cx="26" cy="19" rx="26" ry="9" transform="rotate(-26 26 19)" fill="none" stroke="currentColor"/><path d="M13 18Q14 25 20 26Q14 27 13 34Q12 27 6 26Q12 25 13 18M26 12Q27 18 32 19Q27 20 26 26Q25 20 20 19Q25 18 26 12M41 0Q42 9 50 10Q42 11 41 20Q40 11 32 10Q40 9 41 0" fill="currentColor"/></svg> Orion National Bank</div><h1>Card support</h1></div><button id="reset">Start over</button></div>
 <p class="lede">Choose a fictional issue, then follow it from customer chat to a specialist. All replies are scripted. No live bank or agent is connected.</p>
 <div class="layout">
 <aside>

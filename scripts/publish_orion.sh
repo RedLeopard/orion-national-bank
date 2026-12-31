@@ -15,8 +15,9 @@ keys=(
   orion-national-bank.html
   index.html
 )
+paths=("/" "/index.html" "/orion-national-bank.html" "/orion-assets/*" "/orion-demo/*")
 usage() {
-  echo "Usage: bash scripts/publish_orion.sh [--preview | --policy | --publish DISTRIBUTION_ID [AWS_PROFILE_NAME]]" >&2
+  echo "Usage: bash scripts/publish_orion.sh [--preview | --policy | --publish DISTRIBUTION_ID [AWS_PROFILE_NAME] | --publish-headers DISTRIBUTION_ID [AWS_PROFILE_NAME]]" >&2
   exit 2
 }
 mode=${1:---preview}
@@ -33,8 +34,13 @@ case "$mode" in
     printf '\n%s\n' ']}]}'
     exit 0 ;;
   --preview) [[ $# -le 1 ]] || usage ;;
-  --publish)
+  --publish|--publish-headers)
     [[ $# -eq 2 || $# -eq 3 ]] || usage
+    if [[ "$mode" == --publish-headers ]]; then
+      keys=(orion-assets/portfolio.css orion-assets/portfolio.js orion-demo/demo.css orion-demo/index.html orion-national-bank.html)
+      paths=()
+      for key in "${keys[@]}"; do paths+=("/$key"); done
+    fi
     distribution=$2
     [[ "$distribution" =~ ^[A-Z0-9]+$ ]] || usage
     ;;
@@ -81,8 +87,8 @@ for key in "${keys[@]}"; do
     exit 1
   fi
 done
-echo 'All nine uploads succeeded. Requesting a CloudFront invalidation.'
+echo "All ${#keys[@]} uploads succeeded. Requesting a CloudFront invalidation."
 run_aws cloudfront create-invalidation --distribution-id "$distribution" \
-  --paths "/" "/index.html" "/orion-national-bank.html" "/orion-assets/*" "/orion-demo/*" \
+  --paths "${paths[@]}" \
   --query 'Invalidation.[Id,Status]' --output text
 echo 'Invalidation submitted. Verify both pages after CloudFront finishes.'

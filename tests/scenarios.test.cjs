@@ -17,14 +17,34 @@ for(const [id,queue] of Object.entries({fraud:'Fraud review',duplicate:'Card dis
   });
 }
 test('demo has no data capture or network integration',()=>{
-  const source = ['index.html','chat.js','scenarios.js'].map(f=>read('orion-demo/'+f)).join('\n');
-  assert.doesNotMatch(source,/<input|<textarea|<form|\bfetch\s*\(|XMLHttpRequest|WebSocket|localStorage|https?:\/\//i);
+  const source = ['index.html','chat.js','scenarios.js','../orion-assets/portfolio.js'].map(f=>read('orion-demo/'+f)).join('\n');
+  // Only these user-initiated profile and portfolio links may leave the demo.
+  const withoutLinks = source.replace(/<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*>/gi, (_, url) => {
+    assert.ok(['https://hireedwardthornton.click/', 'https://hireedwardthornton.click/#projects',
+      'https://github.com/RedLeopard', 'https://www.linkedin.com/in/edwardtthornton/'].includes(url), url);
+    return '';
+  });
+  assert.doesNotMatch(withoutLinks,/<input|<textarea|<form|\bfetch\s*\(|XMLHttpRequest|WebSocket|localStorage|https?:\/\//i);
 });
 test('all local assets and routes resolve',()=>{
   for(const file of ['index.html','orion-demo/index.html']){
     for(const [,ref] of read(file).matchAll(/(?:href|src)="([^"]+)"/g)){
       if(/^(#|https:)/.test(ref))continue;
       assert.ok(fs.existsSync(require('node:path').resolve(root,require('node:path').dirname(file),ref.split('#')[0])),ref);
+    }
+  }
+});
+
+test('both pages provide a visible portfolio Home link and matching section links',()=>{
+  for(const file of ['index.html','orion-demo/index.html']){
+    const header = read(file).match(/<header[^>]*>([\s\S]*?)<\/header>/)[1];
+    assert.ok(header.includes('class="et-home" href="https://hireedwardthornton.click/"'));
+    assert.ok(header.indexOf('class="et-home"') < header.indexOf('<nav'));
+    assert.ok(header.includes('href="https://hireedwardthornton.click/#projects"'));
+    const prefix = file === 'index.html' ? '' : '../index.html';
+    for(const section of ['architecture','roadmap','build-log']){
+      assert.ok(header.includes('href="'+prefix+'#'+section+'"'));
+      assert.ok(page.includes('id="'+section+'"'));
     }
   }
 });

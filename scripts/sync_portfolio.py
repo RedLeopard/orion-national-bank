@@ -46,7 +46,7 @@ for folder in ('orion-demo','orion-assets'):
         if f.is_file():
             files[f.relative_to(source)] = f.read_bytes()
 demo = Path('orion-demo/index.html')
-files[demo] = files[demo].replace(b'../index.html#architecture',b'../orion-national-bank.html#architecture')
+files[demo] = files[demo].replace(b'href="../index.html', b'href="../orion-national-bank.html')
 for relative in files:
     if not (target/relative).resolve().is_relative_to(target):
         parser.error('Unsafe target path')
