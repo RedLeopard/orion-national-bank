@@ -17,3 +17,16 @@ The website routes are `/orion-national-bank.html` and `/orion-demo/index.html`.
 
 For rollback, restore the backed-up index and any changed Orion files. If this was the first installation, move newly introduced Orion files outside the web root before republishing. Keep unrelated portfolio changes made after the backup.
 
+
+## Publish only Orion to the existing AWS portfolio
+
+The script reads the synced files from `~/hireedward`. Check that the local homepage includes your latest unrelated changes because the last upload replaces the live homepage. Run preview first.
+
+```bash
+bash scripts/publish_orion.sh --preview
+bash scripts/publish_orion.sh --publish "$DISTRIBUTION_ID" "$PROFILE_NAME"
+```
+
+Supply your portfolio CloudFront distribution ID and an authorized AWS CLI profile. Omit the final argument for the current CLI identity. The script requires an existing AWS CLI configuration. It validates the local set, uploads assets before pages and stops on the first error. It never deletes objects. A failed upload may leave a partial update. After correcting access, repeat the scoped upload. After invalidation finishes, verify the homepage, the Orion case study and the demo's return link.
+
+If the current identity is the intended publisher and AWS reports missing write permission, `bash scripts/publish_orion.sh --policy` prints a proposed identity policy for review by an AWS administrator. It grants only object writes to the nine fixed keys. Existing CloudFront invalidation access is separate. This command makes no AWS calls and does not modify access. Keep distribution IDs and credentials out of Git.
