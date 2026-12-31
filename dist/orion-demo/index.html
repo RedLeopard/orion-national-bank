@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card support simulation | Orion National Bank</title>
+<meta name="description" content="An interactive, fictional card support walkthrough. Choose an issue and compare the customer chat with the specialist handoff.">
+<link rel="stylesheet" href="demo.css">
+<script defer src="scenarios.js"></script>
+<script defer src="chat.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html" class="bank"><svg viewBox="0 0 52 38" aria-hidden="true"><ellipse cx="26" cy="19" rx="26" ry="9" transform="rotate(-26 26 19)" fill="none" stroke="currentColor"/><path d="M13 18Q14 25 20 26Q14 27 13 34Q12 27 6 26Q12 25 13 18M26 12Q27 18 32 19Q27 20 26 26Q25 20 20 19Q25 18 26 12M41 0Q42 9 50 10Q42 11 41 20Q40 11 32 10Q40 9 41 0" fill="currentColor"/></svg> Orion National Bank</a>
+<a href="../index.html#architecture">Case study</a></div></header>
+<main class="wrap">
+<div class="top"><div><div class="tag">Interactive simulation</div><h1>Card support</h1></div><button id="reset">Start over</button></div>
+<p class="lede">Choose a fictional issue, then follow it from customer chat to a specialist. All replies are scripted. No live bank or agent is connected.</p>
+<div class="layout">
+<aside>
+  <img src="orion-card.webp" width="1536" height="1024" alt="Orion card ending in 0427">
+  <div class="pad" aria-live="polite"><div class="tag" id="stage">Your demo card</div>
+  <h2 id="title">Orion Platinum</h2>
+  <p id="description">Card ending 0427 · Fictional account</p>
+  <div id="transfer" hidden>
+    <h3>Conversation summary</h3><p id="context"></p>
+    <h3>Next step</h3><p id="step"></p>
+  </div></div>
+</aside>
+<section aria-labelledby="chat-title">
+  <div class="chatbar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H9l-6 5v-5q-1 0-1-2V5q0-2 2-2Z M7 8h10M7 12h6"/></svg><h2 id="chat-title">Support chat</h2><span>Simulation</span></div>
+  <div class="thread" role="log" aria-label="Simulated conversation" tabindex="0"></div>
+  <div id="options"></div>
+</section>
+</div>
+<p class="foot">Orion National Bank is a fictional project by Edward Thornton. This demo never collects personal details, changes a card or submits a dispute.</p>
+</main></body></html>
