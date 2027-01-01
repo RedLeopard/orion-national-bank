@@ -32,7 +32,7 @@
     <nav id="nav" class="et-section-nav" aria-label="Orion navigation">
       <a href="https://hireedwardthornton.click/#projects">Projects</a>
       <a href="#architecture">Architecture</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#decisions">Decisions</a>
       <a href="#build-log">Build log</a>
       <a class="et-nav-cta" href="orion-demo/index.html">Open Orion</a>
       <div class="et-top-socials" aria-label="Connect with Edward"><a href="https://github.com/RedLeopard"
@@ -73,6 +73,8 @@
 <section class="wrap section" id="architecture">
 <div class="kicker">Architecture</div>
 <div class="split"><h2>Target-state architecture</h2><p>Dynamics owns the engagement experience; the bank retains authority over sensitive actions and financial records. The proposed integration layer uses shared policies with isolated domain services.</p></div>
+<p class="arch-scroll-hint" id="arch-scroll-hint">Swipe horizontally to explore the full architecture →</p>
+<div class="arch-scroll" role="region" aria-label="Scrollable target-state architecture" tabindex="0">
 <div class="target-arch" role="group" aria-label="Proposed architecture, left to right: customers, Microsoft contact center, bank integration services, bank systems of record">
   <div class="arch-tile"><span class="arch-label">Customer channels</span><h3>Voice &amp; chat</h3><div class="arch-unit">Customer</div><div class="arch-unit">Web / phone</div></div>
   <span class="arch-arrow" aria-hidden="true">→</span>
@@ -81,6 +83,7 @@
   <div class="arch-tile arch-bank"><span class="arch-label">Bank-controlled boundary</span><h3>Domain APIs</h3><div class="arch-unit">API Management · Policy</div><div class="arch-unit">Identity · Authorization</div><div class="arch-unit">Isolated service adapters</div></div>
   <span class="arch-arrow" aria-hidden="true">→</span>
   <div class="arch-tile arch-bank"><span class="arch-label">Systems of record</span><h3>Banking systems</h3><div class="arch-unit">Cards · Fraud</div><div class="arch-unit">Disputes · Billing</div><div class="arch-unit">Accounts · Other services</div></div>
+</div>
 </div>
 <p class="arch-caption">Proposed production design. Requests flow left to right; status and authorized results return to the representative. The browser demo does not connect to these systems.</p>
 <div class="case-handoff-title"><h3>What crosses the handoff?</h3><p>Explore the three proposed handoffs. The standalone Microsoft trial was initialized in the US; live routing remains to be tested.</p></div>
@@ -111,15 +114,6 @@
 <section class="wrap section" id="outcomes">
 <div class="kicker">Success criteria</div><div class="split"><h2>Measure the outcome, not the activity.</h2><p>Establish a legacy baseline, then compare each migration wave against it. No production KPI or financial return has been measured in the lab.</p></div>
 <div class="case-metrics"><div><h3>Customer experience</h3><p>Resolution rate, transfer acceptance, repeated questions and customer satisfaction.</p></div><div><h3>Operational resilience</h3><p>Critical journey pass rate, error rate, queue backlog and duplicate request count.</p></div><div><h3>Business value</h3><p>Eligible AI resolutions, cost per resolution and total cost after legacy retirement.</p></div></div>
-</section>
-<section class="wrap section" id="roadmap">
-<div class="kicker">Roadmap</div><h2>From setup to a tested handoff</h2>
-<div class="stages">
-<article><span class="done">Complete</span><h3>Provision the bank lab</h3><p>Created a US Dataverse environment and completed the Dynamics 365 Contact Center setup wizard.</p></article>
-<article><span class="current">Next test</span><h3>Route a live chat</h3><p>Embed the trial widget on a controlled test page. Request a representative and confirm that the same conversation arrives in the desktop.</p></article>
-<article><span>Planned</span><h3>Separate the queues</h3><p>Configure fraud review, card disputes and lost card support. Trace a routing decision for each synthetic request.</p></article>
-<article><span>Planned</span><h3>Test failure paths</h3><p>Check after-hours behavior and unavailable specialists. Verify that no customer receives a false confirmation of a transfer or refund.</p></article>
-</div>
 </section>
 <section class="wrap section" id="build-log">
 <div class="kicker">Build log</div><h2>Evidence from the lab</h2>

@@ -45,4 +45,4 @@ bash scripts/deploy_case_study.sh --preview
 bash scripts/deploy_case_study.sh --publish "$DISTRIBUTION_ID"
 ```
 
-This backs up the existing local case study and shared stylesheet, uploads only those two files, copies them to the existing local portfolio, and requests invalidation of their exact paths. The home page, demo HTML, demo scripts and image are not replaced. The added CSS applies only to the case-study page. A failed AWS upload may leave partial remote changes; rerun after fixing access. No IAM updates or deletion occur.
+This backs up the existing local case study, shared stylesheet and demo HTML; uploads only those three files; copies them to the existing local portfolio; and requests invalidation of their exact paths. The demo HTML is changed only to replace the obsolete Roadmap navigation link with Decisions. The home page, demo scripts and image are not replaced. The added CSS applies only to the case-study page. A failed AWS upload may leave partial remote changes; rerun after fixing access. No IAM updates or deletion occur.

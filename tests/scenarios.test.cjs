@@ -42,9 +42,21 @@ test('both pages provide a visible portfolio Home link and matching section link
     assert.ok(header.indexOf('class="et-home"') < header.indexOf('<nav'));
     assert.ok(header.includes('href="https://hireedwardthornton.click/#projects"'));
     const prefix = file === 'index.html' ? '' : '../index.html';
-    for(const section of ['architecture','roadmap','build-log']){
+    for(const section of ['architecture','decisions','build-log']){
       assert.ok(header.includes('href="'+prefix+'#'+section+'"'));
       assert.ok(page.includes('id="'+section+'"'));
     }
+  }
+});
+
+test('architecture stays left-to-right and roadmap is removed',()=>{
+  const css=read('orion-assets/portfolio.css');
+  assert.match(page,/<div class="arch-scroll"[^>]+tabindex="0">\s*<div class="target-arch"/);
+  assert.match(css,/\.case-study \.arch-scroll\{[^}]*overflow-x:auto/);
+  assert.match(css,/\.case-study \.target-arch\{[^}]*min-width:920px/);
+  assert.doesNotMatch(css,/\.case-study \.target-arch\{[^}]*grid-template-columns:1fr\s*[;}]/);
+  assert.doesNotMatch(css,/\.case-study \.arch-arrow\{[^}]*rotate\(/);
+  for(const file of ['index.html','orion-demo/index.html']) {
+    assert.doesNotMatch(read(file),/id="roadmap"|href="[^"]*#roadmap"/i);
   }
 });
