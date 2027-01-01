@@ -53,7 +53,7 @@
 <div class="lead">
 <div class="kicker"><span class="mark" aria-hidden="true"></span>Dynamics 365 Contact Center</div>
 <h1>Orion<br><span>National Bank</span></h1>
-<p class="intro">A customer spots an unfamiliar charge. What should a fraud specialist know before saying hello?</p>
+<p class="intro">Modernizing a banking contact center with Dynamics 365: a unified specialist experience, controlled AI automation and a phased migration that keeps the bank in control.</p>
 <div class="actions"><a class="btn" href="orion-demo/index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3Q4 1 6 2L17 9Q19 10 17 11L6 18Q4 19 4 17Z"/></svg>Try the simulation</a><a class="outline" href="#architecture">Explore architecture</a></div>
 </div>
 <figure><img src="orion-demo/orion-card.webp" alt="A graphite Orion National Bank card with a constellation etched above three bright green stars." width="1536" height="1024" fetchpriority="high"></figure>
@@ -64,9 +64,26 @@
 <div><dt>Platform</dt><dd>Dynamics 365 + Dataverse</dd></div>
 <div><dt>Lab status</dt><dd><i></i>Contact center ready</dd></div>
 </dl>
+<section class="wrap section case-narrative" id="challenge">
+<div class="kicker">Business challenge</div>
+<h2>Modernize the experience, not the bank ledger.</h2>
+<p>Orion's planning scenario involves 1,500 representatives and twelve backend applications. Fragmented customer context makes routine servicing harder and creates more handoffs. The objective is to consolidate the representative experience without replacing the systems that own accounts, cards or financial transactions.</p>
+<p>The design targets AI resolution of 50% of eligible interactions, subject to authorization, safety and service-quality gates. That is a target, not a measured result. The immediate priority is reliable customer journeys for unfamiliar charges, duplicate charges and lost cards.</p>
+</section>
 <section class="wrap section" id="architecture">
 <div class="kicker">Architecture</div>
-<div class="split"><h2>What crosses the handoff?</h2><p>I provisioned a standalone contact center in a US trial environment. This simulation models the context a representative should receive. Live routing still needs a test in Dynamics 365.</p></div>
+<div class="split"><h2>Target-state architecture</h2><p>Dynamics owns the engagement experience; the bank retains authority over sensitive actions and financial records. The proposed integration layer uses shared policies with isolated domain services.</p></div>
+<div class="target-arch" role="group" aria-label="Proposed architecture, left to right: customers, Microsoft contact center, bank integration services, bank systems of record">
+  <div class="arch-tile"><span class="arch-label">Customer channels</span><h3>Voice &amp; chat</h3><div class="arch-unit">Customer</div><div class="arch-unit">Web / phone</div></div>
+  <span class="arch-arrow" aria-hidden="true">→</span>
+  <div class="arch-tile arch-ms"><span class="arch-label">Microsoft cloud</span><h3>Dynamics 365</h3><div class="arch-unit">Contact Center · Copilot</div><div class="arch-unit">Routing · Agent workspace</div><div class="arch-unit">Dataverse · Context</div></div>
+  <span class="arch-arrow" aria-hidden="true">→</span>
+  <div class="arch-tile arch-bank"><span class="arch-label">Bank-controlled boundary</span><h3>Domain APIs</h3><div class="arch-unit">API Management · Policy</div><div class="arch-unit">Identity · Authorization</div><div class="arch-unit">Isolated service adapters</div></div>
+  <span class="arch-arrow" aria-hidden="true">→</span>
+  <div class="arch-tile arch-bank"><span class="arch-label">Systems of record</span><h3>Banking systems</h3><div class="arch-unit">Cards · Fraud</div><div class="arch-unit">Disputes · Billing</div><div class="arch-unit">Accounts · Other services</div></div>
+</div>
+<p class="arch-caption">Proposed production design. Requests flow left to right; status and authorized results return to the representative. The browser demo does not connect to these systems.</p>
+<div class="case-handoff-title"><h3>What crosses the handoff?</h3><p>Explore the three proposed handoffs. The standalone Microsoft trial was initialized in the US; live routing remains to be tested.</p></div>
 <div class="scenarios" role="group" aria-label="Choose a proposed routing scenario">
 <button aria-pressed="true" data-case="fraud">Unknown charge</button><button aria-pressed="false" data-case="duplicate">Duplicate charge</button><button aria-pressed="false" data-case="lost">Lost card</button>
 </div>
@@ -80,6 +97,20 @@
 <div class="packet"><b>Handoff summary</b><span id="summary">Card ending 0427 · Unrecognized purchase · Identity unverified · No action taken</span></div>
 </div>
 <div class="note"><b>Design decision</b><p>Keep the reason for contact separate from proof of identity. A customer can explain the problem once. The specialist still needs to verify the customer before discussing account details or taking action.</p></div>
+</section>
+<section class="wrap section case-narrative" id="decisions">
+<div class="kicker">Architecture decisions</div><h2>Why this design?</h2>
+<div class="case-decisions">
+<details open><summary>Dynamics 365 as the engagement layer</summary><p>Standalone Contact Center provides the proposed routing and representative experience while bank-owned platforms keep authoritative records. Dataverse holds permitted interaction context, not a duplicate ledger. A combined Customer Service deployment could simplify CRM integration, but would expand the migration scope. Validate integration effort, licensing and capacity before choosing.</p></details>
+<details><summary>Risk-based AI autonomy and human approval</summary><p>Allow routine information and permitted, verified actions such as a card freeze or opening a dispute. The bank API enforces identity, entitlements, transaction limits and approval independently of the agent. High-risk refunds, uncertainty and policy exceptions require approval; distress or a request for a person triggers a human handoff. Automation rate never overrides these controls.</p></details>
+<details><summary>Fault isolation instead of direct point-to-point dependencies</summary><p>Use centralized governance with distributed execution. Domain-specific adapters, independent resource pools (bulkheads) and circuit breakers limit cascading failures. If fraud is unavailable, unaffected services continue unless they require fraud authorization. A durable dispute queue supports controlled retry; an idempotency key and reconciliation prevent duplicate cases. Tradeoff: additional integration, monitoring and operational ownership. Agree recovery objectives and test failure paths before launch.</p></details>
+<details><summary>Migration waves instead of a big-bang rollout</summary><p>Pilot with a small representative cohort, then expand only when all critical journeys pass, no critical defects remain unresolved, operational targets are met and rollback is tested. Obtain bank acceptance for residual risks. Running both platforms costs more temporarily; it buys a reversible transition. Retire the legacy platform only after reconciliation and service stability. Compare seat licensing, telecom, AI usage, integration, storage and overlap costs before claiming savings.</p></details>
+</div>
+<p class="case-reference">Design references: <a href="https://www.microsoft.com/en/customers/story/26321-riverty-dynamics-365-contact-center">Riverty</a>, <a href="https://www.microsoft.com/en/customers/story/24200-banco-pan-dynamics-365-customer-service">Banco PAN</a>, <a href="https://learn.microsoft.com/digital-contact-center-platform/guidance/">Microsoft reference architectures</a> and <a href="https://learn.microsoft.com/azure/architecture/patterns/bulkhead">Azure bulkhead pattern</a>. <a href="https://github.com/RedLeopard/orion-national-bank/blob/main/docs/architecture.md">Read the technical decisions on GitHub.</a></p>
+</section>
+<section class="wrap section" id="outcomes">
+<div class="kicker">Success criteria</div><div class="split"><h2>Measure the outcome, not the activity.</h2><p>Establish a legacy baseline, then compare each migration wave against it. No production KPI or financial return has been measured in the lab.</p></div>
+<div class="case-metrics"><div><h3>Customer experience</h3><p>Resolution rate, transfer acceptance, repeated questions and customer satisfaction.</p></div><div><h3>Operational resilience</h3><p>Critical journey pass rate, error rate, queue backlog and duplicate request count.</p></div><div><h3>Business value</h3><p>Eligible AI resolutions, cost per resolution and total cost after legacy retirement.</p></div></div>
 </section>
 <section class="wrap section" id="roadmap">
 <div class="kicker">Roadmap</div><h2>From setup to a tested handoff</h2>
@@ -106,5 +137,6 @@
 <a class="source" href="https://github.com/RedLeopard/orion-national-bank">View project on GitHub</a>
 <a class="gh" href="https://github.com/RedLeopard">Edward on GitHub</a></aside></div>
 </section></main>
-<footer><div class="wrap"><span>Edward “E.T.” Thornton</span><span>Fictional bank · Synthetic data only</span><a href="#main">Back to top</a></div></footer>
+<footer><p class="wrap orion-easter-egg">“Out of this world.” — An alien from Gliese 581c (unverified interstellar review)</p><div class="wrap"><span>Edward “E.T.” Thornton</span><span>Fictional bank · Synthetic data only</span><a href="#main">Back to top</a></div></footer>
 </body></html>
+

@@ -35,3 +35,15 @@ Visit [the case study](http://127.0.0.1:8080/) and choose **Try the simulation**
 - Keep the trial widget separate. [Run the live baseline](docs/test-plan.md) before claiming a live handoff.
 - The customer demo can be hosted separately from the portfolio. The two experiences use the same fictional [routing fixtures](dist/orion-demo/scenarios.js).
 
+
+
+## Enterprise modernization case study
+
+The target state models a 1,500-representative bank with twelve backend applications and a 50% eligible-interaction automation target. These are scenario assumptions, not measured results.
+
+- **Business problem:** unify customer context without replacing the banking ledger.
+- **Architecture:** Dynamics 365 Contact Center and Dataverse for permitted engagement context; bank-controlled API authorization and separate domain services for financial actions.
+- **Tradeoffs:** risk-tiered AI autonomy, fault isolation, phased migration and temporary dual-run cost.
+- **Success criteria:** critical journey parity, zero open critical defects, tested rollback, customer-resolution and cost measures.
+
+See [architecture decisions and references](docs/architecture.md) and [the existing site deployment procedure](docs/publishing.md#update-only-the-case-study). The three browser journeys remain unchanged.

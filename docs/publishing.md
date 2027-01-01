@@ -34,3 +34,15 @@ If the current identity is the intended publisher and AWS reports missing write 
 ## Update both portfolio headers
 
 After syncing the files above, run `bash scripts/publish_orion.sh --publish-headers "$DISTRIBUTION_ID"` to upload and invalidate only the two Orion HTML pages, their two stylesheets and the shared navigation script. This leaves the live portfolio homepage, demo image and chat scripts untouched. Use the regular publisher for the first deployment.
+
+
+## Update only the case study
+
+For an existing Orion installation, use the scoped publisher:
+
+```bash
+bash scripts/deploy_case_study.sh --preview
+bash scripts/deploy_case_study.sh --publish "$DISTRIBUTION_ID"
+```
+
+This backs up the existing local case study and shared stylesheet, uploads only those two files, copies them to the existing local portfolio, and requests invalidation of their exact paths. The home page, demo HTML, demo scripts and image are not replaced. The added CSS applies only to the case-study page. A failed AWS upload may leave partial remote changes; rerun after fixing access. No IAM updates or deletion occur.
